@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <PublishUrlHistory>C:\Users\renee\OneDrive\Desktop\|C:\Users\wjschne\Desktop\|H:\web\TableMaker1\|H:\web\TableMaker\|publish\</PublishUrlHistory>
-    <InstallUrlHistory>http://my.ilstu.edu/~wjschne/TableMaker1/|http://my.ilstu.edu/~wjschne/TableMaker/</InstallUrlHistory>
+    <PublishUrlHistory>C:\Users\renee\OneDrive\Desktop\TableMaker\|C:\Users\renee\OneDrive\Desktop\|C:\Users\wjschne\Desktop\|H:\web\TableMaker1\|H:\web\TableMaker\</PublishUrlHistory>
+    <InstallUrlHistory>https://raw.githubusercontent.com/wjschne/TableMakerInstallation/gh-pages/Installer/|https://raw.githubusercontent.com/wjschne/TableMakerInstallation/gh-pages/Installation/|http://my.ilstu.edu/~wjschne/TableMaker1/|http://my.ilstu.edu/~wjschne/TableMaker/</InstallUrlHistory>
     <SupportUrlHistory />
     <UpdateUrlHistory />
     <BootstrapperUrlHistory />

@@ -109,8 +109,9 @@ Partial Class TableMaker
         Me.DisplayTableDataGridView = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Hide = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.BorderAboveCheckBox = New System.Windows.Forms.CheckBox()
+        Me.BottomBorderCheckBox = New System.Windows.Forms.CheckBox()
         Me.DisplayTableItemBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BorderAboveCheckBox = New System.Windows.Forms.CheckBox()
         Me.cbxAbbreviation = New System.Windows.Forms.CheckBox()
         Me.btnMakeTable = New System.Windows.Forms.Button()
         Me.RangeNameComboBox = New System.Windows.Forms.ComboBox()
@@ -189,8 +190,6 @@ Partial Class TableMaker
         Me.DataGridViewTextBoxColumn19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Upperbound = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.RangeLabelBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.tpConstruct = New System.Windows.Forms.TabPage()
-        Me.TreeView1 = New System.Windows.Forms.TreeView()
         Me.tpImportExport = New System.Windows.Forms.TabPage()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.btnImportData = New System.Windows.Forms.Button()
@@ -236,7 +235,6 @@ Partial Class TableMaker
         Me.DataGridViewTextBoxColumn25 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn26 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.SplitContainer10 = New System.Windows.Forms.SplitContainer()
-        Me.BottomBorderCheckBox = New System.Windows.Forms.CheckBox()
         FirstColumnHeaderLabel = New System.Windows.Forms.Label()
         DisplayTableTitleLabel = New System.Windows.Forms.Label()
         NoteLabel = New System.Windows.Forms.Label()
@@ -321,7 +319,6 @@ Partial Class TableMaker
         CType(Me.ScoreTypeDataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RangeLabelDataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RangeLabelBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tpConstruct.SuspendLayout()
         Me.tpImportExport.SuspendLayout()
         CType(Me.PersonBatteryAdministrationBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DisplayTableItemScoreBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -413,7 +410,6 @@ Partial Class TableMaker
         Me.tcTableMaker.Controls.Add(Me.tpTable)
         Me.tcTableMaker.Controls.Add(Me.tpBattery)
         Me.tcTableMaker.Controls.Add(Me.tpRangeLabel)
-        Me.tcTableMaker.Controls.Add(Me.tpConstruct)
         Me.tcTableMaker.Controls.Add(Me.tpImportExport)
         Me.tcTableMaker.Dock = System.Windows.Forms.DockStyle.Fill
         Me.tcTableMaker.Location = New System.Drawing.Point(0, 0)
@@ -501,7 +497,7 @@ Partial Class TableMaker
         Me.Sex.DataSource = Me.SexBindingSource
         Me.Sex.DisplayMember = "Sex"
         Me.Sex.DisplayStyleForCurrentCellOnly = True
-        Me.Sex.HeaderText = "Sex"
+        Me.Sex.HeaderText = "Gender"
         Me.Sex.MinimumWidth = 75
         Me.Sex.Name = "Sex"
         Me.Sex.ValueMember = "SexID"
@@ -1043,6 +1039,23 @@ Partial Class TableMaker
         Me.Hide.Name = "Hide"
         Me.Hide.Width = 41
         '
+        'BottomBorderCheckBox
+        '
+        Me.BottomBorderCheckBox.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.BottomBorderCheckBox.AutoSize = True
+        Me.BottomBorderCheckBox.DataBindings.Add(New System.Windows.Forms.Binding("CheckState", Me.DisplayTableItemBindingSource, "BorderBelow", True))
+        Me.BottomBorderCheckBox.Location = New System.Drawing.Point(98, 406)
+        Me.BottomBorderCheckBox.Name = "BottomBorderCheckBox"
+        Me.BottomBorderCheckBox.Size = New System.Drawing.Size(69, 21)
+        Me.BottomBorderCheckBox.TabIndex = 52
+        Me.BottomBorderCheckBox.Text = "Bottom"
+        Me.BottomBorderCheckBox.UseVisualStyleBackColor = True
+        '
+        'DisplayTableItemBindingSource
+        '
+        Me.DisplayTableItemBindingSource.DataMember = "DisplayTableDisplayTableItem"
+        Me.DisplayTableItemBindingSource.DataSource = Me.DisplayTableBindingSource
+        '
         'BorderAboveCheckBox
         '
         Me.BorderAboveCheckBox.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
@@ -1054,11 +1067,6 @@ Partial Class TableMaker
         Me.BorderAboveCheckBox.TabIndex = 51
         Me.BorderAboveCheckBox.Text = "Top Border"
         Me.BorderAboveCheckBox.UseVisualStyleBackColor = True
-        '
-        'DisplayTableItemBindingSource
-        '
-        Me.DisplayTableItemBindingSource.DataMember = "DisplayTableDisplayTableItem"
-        Me.DisplayTableItemBindingSource.DataSource = Me.DisplayTableBindingSource
         '
         'cbxAbbreviation
         '
@@ -1980,24 +1988,6 @@ Partial Class TableMaker
         Me.RangeLabelBindingSource.DataMember = "RangeRangeLabel"
         Me.RangeLabelBindingSource.DataSource = Me.RangeBindingSource
         '
-        'tpConstruct
-        '
-        Me.tpConstruct.BackColor = System.Drawing.SystemColors.Control
-        Me.tpConstruct.Controls.Add(Me.TreeView1)
-        Me.tpConstruct.Location = New System.Drawing.Point(4, 26)
-        Me.tpConstruct.Name = "tpConstruct"
-        Me.tpConstruct.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpConstruct.Size = New System.Drawing.Size(814, 540)
-        Me.tpConstruct.TabIndex = 6
-        Me.tpConstruct.Text = "Constructs"
-        '
-        'TreeView1
-        '
-        Me.TreeView1.Location = New System.Drawing.Point(51, 67)
-        Me.TreeView1.Name = "TreeView1"
-        Me.TreeView1.Size = New System.Drawing.Size(430, 266)
-        Me.TreeView1.TabIndex = 0
-        '
         'tpImportExport
         '
         Me.tpImportExport.Controls.Add(Me.Label3)
@@ -2163,7 +2153,7 @@ Partial Class TableMaker
         Me.ReportDataGridView.Location = New System.Drawing.Point(3, 3)
         Me.ReportDataGridView.Name = "ReportDataGridView"
         Me.ReportDataGridView.RowTemplate.Height = 24
-        Me.ReportDataGridView.Size = New System.Drawing.Size(1341, 436)
+        Me.ReportDataGridView.Size = New System.Drawing.Size(1531, 434)
         Me.ReportDataGridView.TabIndex = 0
         '
         'DataGridViewTextBoxColumn16
@@ -2299,18 +2289,6 @@ Partial Class TableMaker
         Me.SplitContainer10.SplitterDistance = 204
         Me.SplitContainer10.TabIndex = 1
         '
-        'BottomBorderCheckBox
-        '
-        Me.BottomBorderCheckBox.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BottomBorderCheckBox.AutoSize = True
-        Me.BottomBorderCheckBox.DataBindings.Add(New System.Windows.Forms.Binding("CheckState", Me.DisplayTableItemBindingSource, "BorderBelow", True))
-        Me.BottomBorderCheckBox.Location = New System.Drawing.Point(98, 406)
-        Me.BottomBorderCheckBox.Name = "BottomBorderCheckBox"
-        Me.BottomBorderCheckBox.Size = New System.Drawing.Size(69, 21)
-        Me.BottomBorderCheckBox.TabIndex = 52
-        Me.BottomBorderCheckBox.Text = "Bottom"
-        Me.BottomBorderCheckBox.UseVisualStyleBackColor = True
-        '
         'TableMaker
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 17.0!)
@@ -2403,7 +2381,6 @@ Partial Class TableMaker
         CType(Me.ScoreTypeDataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RangeLabelDataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RangeLabelBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.tpConstruct.ResumeLayout(False)
         Me.tpImportExport.ResumeLayout(False)
         CType(Me.PersonBatteryAdministrationBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DisplayTableItemScoreBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2567,10 +2544,6 @@ Partial Class TableMaker
     Friend WithEvents Level As System.Windows.Forms.DataGridViewComboBoxColumn
     Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents SexBindingSource As System.Windows.Forms.BindingSource
-    Friend WithEvents DataGridViewTextBoxColumn3 As System.Windows.Forms.DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn2 As System.Windows.Forms.DataGridViewTextBoxColumn
-    Friend WithEvents ClientID As System.Windows.Forms.DataGridViewTextBoxColumn
-    Friend WithEvents Sex As System.Windows.Forms.DataGridViewComboBoxColumn
     Friend WithEvents FontDialog1 As System.Windows.Forms.FontDialog
     Friend WithEvents ReportBindingSource As System.Windows.Forms.BindingSource
     Friend WithEvents ReportTableAdapter As Psych_Report_Table_Maker.tmDataSetTableAdapters.ReportTableAdapter
@@ -2599,9 +2572,10 @@ Partial Class TableMaker
     Friend WithEvents DataGridViewTextBoxColumn4 As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents Abbreviation As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents HideBattery As System.Windows.Forms.DataGridViewCheckBoxColumn
-    Friend WithEvents tpConstruct As System.Windows.Forms.TabPage
-    Friend WithEvents TreeView1 As System.Windows.Forms.TreeView
     Friend WithEvents BorderAboveCheckBox As System.Windows.Forms.CheckBox
     Friend WithEvents BottomBorderCheckBox As System.Windows.Forms.CheckBox
-
+    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
+    Friend WithEvents ClientID As DataGridViewTextBoxColumn
+    Friend WithEvents Sex As DataGridViewComboBoxColumn
 End Class

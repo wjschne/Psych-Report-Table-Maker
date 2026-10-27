@@ -141,3 +141,43 @@ C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Make
 C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych Report Table Maker.vbproj.CoreCompileInputs.cache
 C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\WindowsBase.dll
 C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych Report Table Maker.vbproj.CopyComplete
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\Microsoft.VC90.CRT\msvcr90.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\Microsoft.VC90.CRT\README_ENU.txt
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlceca40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlcecompact40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlceer40EN.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlceme40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlceqp40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\sqlcese40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\System.Data.SqlServerCe.Entity.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\Microsoft.VC90.CRT\msvcr90.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\Microsoft.VC90.CRT\README_ENU.txt
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlceca40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlcecompact40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlceer40EN.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlceme40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlceqp40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\sqlcese40.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\amd64\Microsoft.VC90.CRT\Microsoft.VC90.CRT.manifest
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\x86\Microsoft.VC90.CRT\Microsoft.VC90.CRT.manifest
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\System.Data.SQLite.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\System.Data.SQLite.EF6.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\System.Data.SQLite.Linq.dll
+C:\Users\renee\Dropbox\Programs\Psych Report Table Maker\Psych Report Table Maker\bin\Debug\System.Data.SQLite.xml
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych Report Table Maker.vbproj.AssemblyReference.cache
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddBattery.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddDisplayTable.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddDisplayTableMarker.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddPerson.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddRangeLabel.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddScale.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.AddScoreType.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.SelectDisplayTables.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.SplashScreen1.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.TableMaker.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych_Report_Table_Maker.Resources.resources
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych Report Table Maker.vbproj.GenerateResource.cache
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\TableMaker.exe
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\TableMaker.xml
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\TableMaker.pdb
+C:\Users\tuh42402\Dropbox\projects\Programs\Psych Report Table Maker\Psych Report Table Maker\obj\x86\Debug\Psych Report Table Maker.vbproj.CoreCompileInputs.cache

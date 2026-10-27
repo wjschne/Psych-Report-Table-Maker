@@ -13,12 +13,12 @@ Imports System.Runtime.InteropServices
 <Assembly: AssemblyCompany("Assessing Psyche")> 
 <Assembly: AssemblyProduct("TableMaker")> 
 <Assembly: AssemblyCopyright("Copyright © Assessing Psyche 2012")> 
-<Assembly: AssemblyTrademark("")> 
+<Assembly: AssemblyTrademark("")>
 
-<Assembly: ComVisible(False)>
+<Assembly: ComVisible(True)>
 
 'The following GUID is for the ID of the typelib if this project is exposed to COM
-<Assembly: Guid("edabda51-ddc1-4aaa-8427-b2cfdf534197")> 
+<Assembly: Guid("edabda51-ddc1-4aaa-8427-b2cfdf534197")>
 
 ' Version information for an assembly consists of the following four values:
 '
@@ -31,5 +31,5 @@ Imports System.Runtime.InteropServices
 ' by using the '*' as shown below:
 ' <Assembly: AssemblyVersion("1.0.*")> 
 
-<Assembly: AssemblyVersion("1.0.0.0")> 
-<Assembly: AssemblyFileVersion("1.0.0.0")> 
+<Assembly: AssemblyVersion("2.0.0.0")>
+<Assembly: AssemblyFileVersion("0.0.0.0")>

@@ -47,6 +47,11 @@ Public Class TableMaker
         sex.SexID = 1
         sex.Sex = "Female"
         tmDataSet.Sex.AddSexRow(sex)
+        sex = tmDataSet.Sex.NewSexRow
+        sex.SexID = 2
+        sex.Sex = "Non-binary"
+        tmDataSet.Sex.AddSexRow(sex)
+
 
         cbxFont.SelectedIndex = cbxFont.Items.IndexOf(My.Settings.LastFont)
         BatteryBindingSource.Filter = "HideBattery = " & False

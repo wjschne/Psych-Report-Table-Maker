@@ -71,7 +71,7 @@ Partial Class AddPerson
         '
         'btnOkay
         '
-        Me.btnOkay.Location = New System.Drawing.Point(124, 193)
+        Me.btnOkay.Location = New System.Drawing.Point(124, 214)
         Me.btnOkay.Name = "btnOkay"
         Me.btnOkay.Size = New System.Drawing.Size(158, 35)
         Me.btnOkay.TabIndex = 4
@@ -81,7 +81,7 @@ Partial Class AddPerson
         'btnCancel
         '
         Me.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btnCancel.Location = New System.Drawing.Point(288, 193)
+        Me.btnCancel.Location = New System.Drawing.Point(288, 214)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(150, 35)
         Me.btnCancel.TabIndex = 5
@@ -126,10 +126,10 @@ Partial Class AddPerson
         '
         Me.lstSex.FormattingEnabled = True
         Me.lstSex.ItemHeight = 21
-        Me.lstSex.Items.AddRange(New Object() {"Male", "Female"})
+        Me.lstSex.Items.AddRange(New Object() {"Male", "Female", "Non-binary"})
         Me.lstSex.Location = New System.Drawing.Point(124, 141)
         Me.lstSex.Name = "lstSex"
-        Me.lstSex.Size = New System.Drawing.Size(314, 46)
+        Me.lstSex.Size = New System.Drawing.Size(314, 67)
         Me.lstSex.TabIndex = 10
         '
         'Label3
@@ -137,9 +137,9 @@ Partial Class AddPerson
         Me.Label3.AutoSize = True
         Me.Label3.Location = New System.Drawing.Point(12, 141)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(34, 21)
+        Me.Label3.Size = New System.Drawing.Size(61, 21)
         Me.Label3.TabIndex = 11
-        Me.Label3.Text = "Sex"
+        Me.Label3.Text = "Gender"
         '
         'AddPerson
         '
@@ -147,7 +147,7 @@ Partial Class AddPerson
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.CancelButton = Me.btnCancel
-        Me.ClientSize = New System.Drawing.Size(453, 246)
+        Me.ClientSize = New System.Drawing.Size(453, 274)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lstSex)
         Me.Controls.Add(Me.dtpBirthdate)
