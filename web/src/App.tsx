@@ -33,7 +33,7 @@ export function App() {
       {tab === 'Scoring' && <ScoringTab />}
       {tab === 'Tables' && <TablesTab personId={personId} />}
       {tab === 'Export' && <ExportTab personId={personId} setPersonId={setPersonId} />}
-      {tab === 'Data' && <DataTab onReset={() => setPersonId(null)} />}
+      {tab === 'Data' && <DataTab onReset={() => setPersonId(null)} onSelectPerson={setPersonId} />}
       <footer>Drafts only: review every table for accuracy before it goes into a report. Percentiles assume normally distributed standard scores.</footer>
     </>
   )

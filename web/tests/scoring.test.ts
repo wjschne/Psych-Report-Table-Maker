@@ -29,15 +29,15 @@ describe('percentRounder', () => {
 describe('rangeLabelFor', () => {
   const db = emptyDb()
   it('picks the highest lower bound at or below the score', () => {
-    expect(rangeLabelFor(db, 1, 1, 104)).toBe('Average')
-    expect(rangeLabelFor(db, 1, 1, 110)).toBe('High Average')
-    expect(rangeLabelFor(db, 1, 1, 150)).toBe('Very Superior')
+    expect(rangeLabelFor(db, 1, 5, 104)).toBe('Average')
+    expect(rangeLabelFor(db, 1, 5, 110)).toBe('High Average')
+    expect(rangeLabelFor(db, 1, 5, 150)).toBe('Very Superior')
   })
   it('falls back to the label with no lower bound', () => {
-    expect(rangeLabelFor(db, 1, 1, 40)).toBe('Extremely Low')
+    expect(rangeLabelFor(db, 1, 5, 40)).toBe('Extremely Low')
   })
   it('returns blank without a range set or labels', () => {
-    expect(rangeLabelFor(db, null, 1, 100)).toBe('')
-    expect(rangeLabelFor(db, 1, 4, 0)).toBe('')
+    expect(rangeLabelFor(db, null, 5, 100)).toBe('')
+    expect(rangeLabelFor(db, 1, 6, 0)).toBe('')
   })
 })

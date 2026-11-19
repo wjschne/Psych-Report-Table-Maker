@@ -2,6 +2,9 @@ import type { Db, DisplayTable, DisplayTableItem, Person } from './model'
 import { ST_NO_SCORE } from './model'
 import { scoreCells, scoreFor } from './scoring'
 
+/** Table note without a leading Note: prefix (the layout adds its own). */
+export const noteText = (note: string) => note.replace(/^\s*note\s*:?\s*/i, '')
+
 export interface ResolvedRow {
   item: DisplayTableItem
   label: string

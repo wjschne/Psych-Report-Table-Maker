@@ -69,25 +69,26 @@ const labels = (rangeId: number, scoreTypeId: number, cuts: [string, number | nu
 
 /** Fresh database holding only the built-in score types and one default range set. */
 export function emptyDb(): Db {
+  // Same built-in ids and metrics as the original program, so its exports line up.
   const scoreTypes: ScoreType[] = [
-    { id: 1, name: 'Standard Score (M = 100, SD = 15)', mean: 100, sd: 15, standardScore: true },
-    { id: 2, name: 'Scaled Score (M = 10, SD = 3)', mean: 10, sd: 3, standardScore: true },
-    { id: 3, name: 'T Score (M = 50, SD = 10)', mean: 50, sd: 10, standardScore: true },
-    { id: 4, name: 'z Score (M = 0, SD = 1)', mean: 0, sd: 1, standardScore: true },
-    { id: 5, name: 'Normal Curve Equivalent (M = 50, SD = 21.06)', mean: 50, sd: 21.06, standardScore: true },
-    { id: 6, name: 'Stanine (M = 5, SD = 2)', mean: 5, sd: 2, standardScore: true },
+    { id: 1, name: 'Stanine', mean: 5, sd: 2, standardScore: true },
+    { id: 2, name: 'Sten', mean: 5.5, sd: 2, standardScore: true },
+    { id: 3, name: 'Scaled Score', mean: 10, sd: 3, standardScore: true },
+    { id: 4, name: 'T Score', mean: 50, sd: 10, standardScore: true },
+    { id: 5, name: 'Index Score', mean: 100, sd: 15, standardScore: true },
+    { id: 6, name: 'z Score', mean: 0, sd: 1, standardScore: true },
     { id: ST_PERCENTILE, name: 'Percentile', mean: null, sd: null, standardScore: false },
-    { id: 8, name: 'Raw / Other Score', mean: null, sd: null, standardScore: false },
-    { id: ST_NO_SCORE, name: 'No Score (heading only)', mean: null, sd: null, standardScore: false },
-    { id: ST_CUMULATIVE_PERCENTILE, name: 'Cumulative Percentile', mean: null, sd: null, standardScore: false },
+    { id: 8, name: 'Raw Score', mean: null, sd: null, standardScore: false },
+    { id: ST_NO_SCORE, name: 'Title (No Score)', mean: null, sd: null, standardScore: false },
+    { id: ST_CUMULATIVE_PERCENTILE, name: 'Cumulative Percentage', mean: null, sd: null, standardScore: false },
   ]
   const pct: [string, number | null][] = [
     ['Extremely Low', null], ['Very Low', 2], ['Low Average', 9], ['Average', 25], ['High Average', 75], ['Superior', 91], ['Very Superior', 98],
   ]
   const rangeLabels = [
-    ...labels(1, 1, [['Extremely Low', null], ['Very Low', 70], ['Low Average', 80], ['Average', 90], ['High Average', 110], ['Superior', 120], ['Very Superior', 130]]),
-    ...labels(1, 2, [['Extremely Low', null], ['Very Low', 4], ['Low Average', 6], ['Average', 8], ['High Average', 13], ['Superior', 15], ['Very Superior', 17]]),
-    ...labels(1, 3, [['Extremely Low', null], ['Very Low', 30], ['Low Average', 37], ['Average', 43], ['High Average', 57], ['Superior', 63], ['Very Superior', 70]]),
+    ...labels(1, 5, [['Extremely Low', null], ['Very Low', 70], ['Low Average', 80], ['Average', 90], ['High Average', 110], ['Superior', 120], ['Very Superior', 130]]),
+    ...labels(1, 3, [['Extremely Low', null], ['Very Low', 4], ['Low Average', 6], ['Average', 8], ['High Average', 13], ['Superior', 15], ['Very Superior', 17]]),
+    ...labels(1, 4, [['Extremely Low', null], ['Very Low', 30], ['Low Average', 37], ['Average', 43], ['High Average', 57], ['Superior', 63], ['Very Superior', 70]]),
     ...labels(1, ST_PERCENTILE, pct),
     ...labels(1, ST_CUMULATIVE_PERCENTILE, pct),
   ].map((r, i) => ({ ...r, id: i + 1 }))

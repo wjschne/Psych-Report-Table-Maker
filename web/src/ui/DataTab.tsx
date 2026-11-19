@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react'
-import { demoDb } from '../demo'
+import { addDemoCase, demoDb } from '../demo'
 import { importLegacyXml } from '../importLegacy'
 import type { Db } from '../model'
 import { emptyDb } from '../model'
-import { replaceDb, storageError, useDb, wipeStorage } from '../store'
+import { getDb, replaceDb, storageError, update, useDb, wipeStorage } from '../store'
+import { loadStarterLibrary } from '../starter'
 import { downloadBlob } from '../wordExport'
 import { Check } from './common'
 
-export function DataTab({ onReset }: { onReset: () => void }) {
+export function DataTab({ onReset, onSelectPerson }: { onReset: () => void; onSelectPerson: (id: number) => void }) {
   const db = useDb()
   const jsonInput = useRef<HTMLInputElement>(null)
   const xmlInput = useRef<HTMLInputElement>(null)
@@ -50,6 +51,31 @@ export function DataTab({ onReset }: { onReset: () => void }) {
     setMessage(`Imported ${data.batteries.length} tests, ${data.scales.length} scales, ${data.displayTables.length} display tables and ${data.persons.length} cases from the old program.`)
   })
 
+  const resetToStarter = async () => {
+    if (!guard(db.persons.length + db.batteries.length > 0)) return
+    try {
+      replaceDb(await loadStarterLibrary())
+      onReset()
+      setMessage('Starter library loaded.')
+    } catch (e) {
+      setMessage(`Could not load the starter library: ${e instanceof Error ? e.message : e}`)
+    }
+  }
+
+  const addDemo = () => {
+    // Prefer a hypothetical case on a table from the current library; fall back to a tiny standalone demo.
+    let id: number | null = null
+    update(d => { id = addDemoCase(d) })
+    if (id !== null) {
+      onSelectPerson(id)
+      setMessage('Added a hypothetical demo case. Open the Export tab to see its tables.')
+    } else if (getDb().batteries.length === 0 || window.confirm('No suitable table found in your library. Replace everything with the small standalone demo?')) {
+      replaceDb(demoDb())
+      onReset()
+      setMessage('Standalone demo loaded: one hypothetical case, one test, one table.')
+    }
+  }
+
   const clearAll = async () => {
     if (!window.confirm('Erase ALL data stored in this browser? Make a backup first if you need it. This cannot be undone.')) return
     await wipeStorage()
@@ -89,9 +115,11 @@ export function DataTab({ onReset }: { onReset: () => void }) {
         <Check checked={includePeople} onChange={setIncludePeople} label="Include cases and scores" />
       </div>
 
-      <h2>Try it out</h2>
+      <h2>Starter library and demo</h2>
+      <p className="muted small">The starter library holds the tests, scales, score types, descriptor ranges and display tables from the original program (no cases). It is loaded automatically the first time you open the app.</p>
       <div className="toolbar">
-        <button onClick={() => { if (guard(db.persons.length + db.batteries.length > 0)) { replaceDb(demoDb()); onReset(); setMessage('Demo loaded: one hypothetical case, one test, one table.') } }}>Load demo data</button>
+        <button onClick={addDemo}>Add a demo case</button>
+        <button onClick={resetToStarter}>Reset to starter library…</button>
         <button onClick={clearAll}>Erase all data…</button>
       </div>
     </div>

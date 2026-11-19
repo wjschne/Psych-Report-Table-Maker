@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { nextId } from '../model'
 import type { DisplayTable, DisplayTableItem } from '../model'
 import { update, useDb } from '../store'
-import { resolveTable } from '../tableBuild'
+import { noteText, resolveTable } from '../tableBuild'
 import type { ResolvedTable } from '../tableBuild'
 import { Check, Field, moveOrder } from './common'
 
@@ -22,10 +22,13 @@ export function TablePreview({ resolved, omitUnscored }: { resolved: ResolvedTab
           </tr>
         </thead>
         <tbody>
-          {rows.map(r => {
+          {rows.map((r, i) => {
+            // Lines touching the header or the table's bottom edge stay black; lines between body rows are thin gray.
+            const thin = '0.5px solid #bfbfbf', black = '1px solid #000'
             const style = {
               fontWeight: r.item.bold ? 700 : 400, fontStyle: r.item.italic ? 'italic' : 'normal', fontSize: `${(r.item.size || 12) / 12}em`,
-              borderTop: r.item.borderAbove ? '1px solid #000' : undefined, borderBottom: r.item.borderBelow ? '1px solid #000' : undefined,
+              borderTop: r.item.borderAbove ? (i === 0 ? black : thin) : undefined,
+              borderBottom: r.item.borderBelow ? (i === rows.length - 1 ? black : thin) : undefined,
             }
             return (
               <tr key={r.item.id} style={style}>
@@ -38,7 +41,7 @@ export function TablePreview({ resolved, omitUnscored }: { resolved: ResolvedTab
           })}
         </tbody>
       </table>
-      {table.note && <div className="preview-note"><i>Note</i>: {table.note}</div>}
+      {table.note && <div className="preview-note"><i>Note</i>: {noteText(table.note)}</div>}
       {resolved.markers.map(m => <div className="preview-note" key={m.symbol + m.meaning}>{m.symbol} {m.meaning}</div>)}
     </div>
   )

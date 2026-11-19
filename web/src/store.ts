@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { del, get, set } from 'idb-keyval'
 import type { Db } from './model'
 import { emptyDb } from './model'
+import { loadStarterLibrary } from './starter'
 
 // All data lives in this browser only (IndexedDB, with localStorage as a fallback).
 // Nothing is ever sent over the network; the page's Content-Security-Policy forbids it.
@@ -41,12 +42,33 @@ function normalize(raw: Partial<Db>): Db {
   return { ...base, ...raw, settings: { ...base.settings, ...raw.settings } } as Db
 }
 
+const SEEDED_FLAG = 'psych-report-table-maker-seeded'
+
+/**
+ * Load saved data. On the very first visit (nothing saved, and the starter library never offered
+ * before) the app starts from the bundled starter library instead of an empty database.
+ */
 export async function loadStore(): Promise<void> {
+  let saved: Db | null = null
   try {
-    const saved = (await get<Db>(KEY)) ?? JSON.parse(localStorage.getItem(KEY) ?? 'null')
-    if (saved) db = normalize(saved)
+    saved = (await get<Db>(KEY)) ?? JSON.parse(localStorage.getItem(KEY) ?? 'null')
   } catch {
-    /* start empty */
+    /* treat as nothing saved */
+  }
+  if (saved) {
+    db = normalize(saved)
+  } else {
+    let firstRun = true
+    try { firstRun = !localStorage.getItem(SEEDED_FLAG) } catch { /* storage blocked: still offer the library */ }
+    if (firstRun) {
+      try {
+        db = normalize(await loadStarterLibrary())
+        try { localStorage.setItem(SEEDED_FLAG, '1') } catch { /* ignore */ }
+        scheduleSave()
+      } catch {
+        /* start empty */
+      }
+    }
   }
   loaded = true
   emit()

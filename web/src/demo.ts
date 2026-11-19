@@ -8,12 +8,12 @@ export function demoDb(): Db {
   const scale = (id: number, name: string, level: number, scoreTypeId: number) =>
     ({ id, name, batteryId: 1, level, orderId: id, scoreTypeId })
   db.scales = [
-    scale(1, 'Full Scale IQ', 0, 1),
-    scale(2, 'Verbal Comprehension', 0, 1),
-    scale(3, 'Similarities', 1, 2),
-    scale(4, 'Vocabulary', 1, 2),
-    scale(5, 'Working Memory', 0, 1),
-    scale(6, 'Digit Span', 1, 2),
+    scale(1, 'Full Scale IQ', 0, 5),
+    scale(2, 'Verbal Comprehension', 0, 5),
+    scale(3, 'Similarities', 1, 3),
+    scale(4, 'Vocabulary', 1, 3),
+    scale(5, 'Working Memory', 0, 5),
+    scale(6, 'Digit Span', 1, 3),
     scale(7, 'Reading Fluency (percentile)', 0, 7),
   ]
   db.persons = [{ id: 1, firstName: 'Alex', lastName: 'Example', clientId: 'DEMO-001', birthdate: '', sex: 2 }]
@@ -36,4 +36,43 @@ export function demoDb(): Db {
   db.displayTableMarkers = [{ id: 1, displayTableId: 1, symbol: '*', meaning: 'Interpret with caution (hypothetical example).' }]
   db.displayTableItemMarkers = [{ id: 1, displayTableItemId: 6, displayTableMarkerId: 1 }]
   return db
+}
+
+/** Cycle of hypothetical z-scores used to invent plausible demo scores. */
+const DEMO_Z = [0.3, -0.5, 1.1, 0, -1.2, 0.7, 0.2, -0.8, 1.4, -0.3]
+
+/**
+ * Add a hypothetical case to an existing library: pick the first visible display table made of
+ * standard-score scales and give a made-up person scores on it. Returns the new person's id,
+ * or null when the library has no suitable table.
+ */
+export function addDemoCase(d: Db): number | null {
+  const isStd = (scaleId: number) => {
+    const sc = d.scales.find(s => s.id === scaleId)
+    return !!sc && !!d.scoreTypes.find(t => t.id === sc.scoreTypeId)?.standardScore
+  }
+  const table = [...d.displayTables].filter(t => !t.hide).sort((a, b) => a.name.localeCompare(b.name)).find(t => {
+    const items = d.displayTableItems.filter(i => i.displayTableId === t.id)
+    return items.length >= 5 && items.filter(i => isStd(i.scaleId)).length >= 4
+  })
+  if (!table) return null
+  const nextOf = (rows: { id: number }[]) => Math.max(0, ...rows.map(r => r.id)) + 1
+  const personId = nextOf(d.persons)
+  d.persons.push({ id: personId, firstName: 'Alex', lastName: 'Example', clientId: `DEMO-${personId}`, birthdate: '', sex: 2 })
+  const pbByBattery = new Map<number, number>()
+  d.displayTableItems.filter(i => i.displayTableId === table.id).forEach((it, n) => {
+    const scale = d.scales.find(s => s.id === it.scaleId)
+    const st = scale && d.scoreTypes.find(t => t.id === scale.scoreTypeId)
+    if (!scale || !st?.standardScore || st.mean == null || st.sd == null) return
+    let pbId = pbByBattery.get(scale.batteryId)
+    if (pbId === undefined) {
+      pbId = nextOf(d.personBatteries)
+      pbByBattery.set(scale.batteryId, pbId)
+      d.personBatteries.push({ id: pbId, batteryId: scale.batteryId, personId, administrationDate: new Date().toISOString().slice(0, 10) })
+      d.administrations.push({ id: nextOf(d.administrations), personId, batteryId: scale.batteryId, personBatteryId: pbId })
+    }
+    const score = Math.round(st.mean + st.sd * DEMO_Z[n % DEMO_Z.length])
+    d.personBatteryScales.push({ id: nextOf(d.personBatteryScales), personBatteryId: pbId, scaleId: scale.id, score })
+  })
+  return personId
 }
