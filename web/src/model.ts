@@ -23,7 +23,13 @@ export interface DisplayTableItem {
 export interface DisplayTableMarker { id: number; displayTableId: number; symbol: string; meaning: string }
 export interface DisplayTableItemMarker { id: number; displayTableItemId: number; displayTableMarkerId: number }
 
-export interface Settings { font: string; omitUnscored: boolean; documentTitle: string }
+export type PaperSize = 'letter' | 'a4'
+export const PAPER_SIZES: { id: PaperSize; label: string }[] = [
+  { id: 'letter', label: 'US Letter (8.5 × 11 in)' },
+  { id: 'a4', label: 'A4 (210 × 297 mm)' },
+]
+
+export interface Settings { font: string; omitUnscored: boolean; documentTitle: string; paperSize: PaperSize }
 
 export interface Db {
   version: 1
@@ -94,7 +100,7 @@ export function emptyDb(): Db {
   ].map((r, i) => ({ ...r, id: i + 1 }))
   return {
     version: 1,
-    settings: { font: 'Times New Roman', omitUnscored: true, documentTitle: 'Appendix: Test Scores' },
+    settings: { font: 'Times New Roman', omitUnscored: true, documentTitle: 'Appendix: Test Scores', paperSize: 'letter' },
     batteries: [], scoreTypes, scales: [], ranges: [{ id: 1, name: 'Default descriptors' }], rangeLabels,
     persons: [], personBatteries: [], administrations: [], personBatteryScales: [],
     displayTables: [], displayTableItems: [], displayTableMarkers: [], displayTableItemMarkers: [],

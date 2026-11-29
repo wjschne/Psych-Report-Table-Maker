@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { COMMON_FONTS } from '../model'
+import { COMMON_FONTS, PAPER_SIZES } from '../model'
+import type { PaperSize } from '../model'
 import { tableHasScores } from '../scoring'
 import { update, useDb } from '../store'
 import { resolveTable } from '../tableBuild'
@@ -54,6 +55,11 @@ export function ExportTab({ personId, setPersonId }: { personId: number | null; 
         <Field label="Font">
           <input list="fonts" value={db.settings.font} onChange={e => update(d => { d.settings.font = e.target.value })} />
           <datalist id="fonts">{COMMON_FONTS.map(f => <option key={f} value={f} />)}</datalist>
+        </Field>
+        <Field label="Paper size">
+          <select value={db.settings.paperSize} onChange={e => update(d => { d.settings.paperSize = e.target.value as PaperSize })}>
+            {PAPER_SIZES.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
+          </select>
         </Field>
         <Field label="Document heading"><input value={db.settings.documentTitle} onChange={e => update(d => { d.settings.documentTitle = e.target.value })} /></Field>
       </div>

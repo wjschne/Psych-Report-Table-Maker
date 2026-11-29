@@ -1,12 +1,30 @@
 import {
-  AlignmentType, BorderStyle, Document, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType,
+  AlignmentType, BorderStyle, Document, LineRuleType, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType,
 } from 'docx'
-import type { Db } from './model'
+import type { Db, PaperSize } from './model'
 import type { ResolvedTable } from './tableBuild'
 import { noteText, printableRows } from './tableBuild'
 
-// Column widths (twips) carried over from the original program; they sum to 9602 when all four columns show.
-const W = { scale: 5502, score: 894, percentile: 1346, range: 1860 }
+const TABLE_TITLE_STYLE = 'TableTitle'
+const TABLE_NOTE_STYLE = 'TableNote'
+
+/** Word measures in twips: 1440 per inch. */
+const inches = (n: number) => Math.round(n * 1440)
+
+/**
+ * Page size and column widths for each paper size. With Word's default 1-inch margins, the four
+ * columns fill the text width exactly: 6.5 in on US Letter, 6.27 in on A4 (only the first column narrows).
+ */
+export const PAPER: Record<PaperSize, { page: { width: number; height: number }; cols: { scale: number; score: number; percentile: number; range: number } }> = {
+  letter: {
+    page: { width: inches(8.5), height: inches(11) },
+    cols: { scale: inches(3.5), score: inches(0.6), percentile: inches(0.9), range: inches(1.5) },
+  },
+  a4: {
+    page: { width: 11906, height: 16838 }, // 210 × 297 mm
+    cols: { scale: inches(3.27), score: inches(0.6), percentile: inches(0.9), range: inches(1.5) },
+  },
+}
 const none = { style: BorderStyle.NONE, size: 0, color: 'auto' }
 const line = { style: BorderStyle.SINGLE, size: 8, color: '000000' }
 /** Thin light-gray rule for lines inside the table body (size is in eighths of a point). */
@@ -29,6 +47,8 @@ function cell(text: string, o: { bold: boolean; italic: boolean; size: number; a
 /** Build a .docx (as a Blob) holding the given tables, one per page. */
 export async function buildWordDocument(db: Db, tables: ResolvedTable[]): Promise<Blob> {
   const font = db.settings.font
+  const paper = PAPER[db.settings.paperSize] ?? PAPER.letter
+  const W = paper.cols
   const children: (Paragraph | Table)[] = [
     new Paragraph({ heading: 'Heading1', children: [new TextRun({ text: db.settings.documentTitle, bold: true, size: 28 })] }),
   ]
@@ -44,7 +64,7 @@ export async function buildWordDocument(db: Db, tables: ResolvedTable[]): Promis
 
     children.push(new Paragraph({ pageBreakBefore: true, children: [] }))
     if (table.title) {
-      children.push(new Paragraph({ children: [new TextRun({ text: table.title, bold: true, size: 28 })] }))
+      children.push(new Paragraph({ style: TABLE_TITLE_STYLE, children: [new TextRun({ text: table.title, size: 28 })] }))
     }
 
     const header = new TableRow({
@@ -73,16 +93,40 @@ export async function buildWordDocument(db: Db, tables: ResolvedTable[]): Promis
     }))
 
     if (table.note) {
-      children.push(new Paragraph({ children: [new TextRun({ text: 'Note', italics: true, size: 20 }), new TextRun({ text: `: ${noteText(table.note)}`, size: 20 })] }))
+      children.push(new Paragraph({ style: TABLE_NOTE_STYLE, children: [new TextRun({ text: 'Note', italics: true }), new TextRun({ text: `: ${noteText(table.note)}` })] }))
     }
     for (const m of t.markers) {
-      children.push(new Paragraph({ children: [new TextRun({ text: `${m.symbol} ${m.meaning}`, size: 20 })] }))
+      children.push(new Paragraph({ style: TABLE_NOTE_STYLE, children: [new TextRun({ text: `${m.symbol} ${m.meaning}` })] }))
     }
   }
 
   const doc = new Document({
-    styles: { default: { document: { run: { font, size: 24 } } } },
-    sections: [{ children }],
+    styles: {
+      default: { document: { run: { font, size: 24 } } },
+      paragraphStyles: [{
+        // "Table Title": bold, 2 pt after, Outline Level 1 so titles show in Word's Navigation pane.
+        id: TABLE_TITLE_STYLE, name: 'Table Title', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { bold: true },
+        paragraph: { spacing: { after: 40 }, outlineLevel: 0 }, // twips (20 per pt); OOXML levels are 0-based
+      }, {
+        // "Table Note": the note and marker lines under each table — 10 pt, single spaced, no indent.
+        id: TABLE_NOTE_STYLE, name: 'Table Note', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { size: 20 }, // half-points
+        paragraph: {
+          spacing: { line: 240, lineRule: LineRuleType.AUTO }, // 240 = single
+          indent: { left: 0, right: 0, firstLine: 0 },
+        },
+      }],
+    },
+    sections: [{
+      properties: {
+        page: {
+          size: paper.page,
+          margin: { top: inches(1), bottom: inches(1), left: inches(1), right: inches(1) },
+        },
+      },
+      children,
+    }],
   })
   return Packer.toBlob(doc)
 }

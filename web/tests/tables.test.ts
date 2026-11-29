@@ -56,6 +56,57 @@ describe('buildWordDocument', () => {
     }
     expect(xml).toContain('<w:tblHeader')
   })
+
+  const docXml = async (paperSize?: 'letter' | 'a4') => {
+    const db = demoDb()
+    if (paperSize) db.settings.paperSize = paperSize
+    const blob = await buildWordDocument(db, [resolveTable(db, 1, db.persons[0])!])
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer())
+    return zip.file('word/document.xml')!.async('string')
+  }
+  const gridCols = (xml: string) => [...xml.matchAll(/<w:gridCol w:w="(\d+)"/g)].map(m => Number(m[1]))
+
+  it('defaults to US Letter with 3.5 / 0.6 / 0.9 / 1.5 inch columns', async () => {
+    const xml = await docXml()
+    expect(xml).toMatch(/<w:pgSz w:w="12240" w:h="15840"/)
+    expect(gridCols(xml)).toEqual([5040, 864, 1296, 2160])
+  })
+
+  it('puts table titles in a bold "Table Title" style at Outline Level 1', async () => {
+    const db = demoDb()
+    const blob = await buildWordDocument(db, [resolveTable(db, 1, db.persons[0])!])
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer())
+    const doc = await zip.file('word/document.xml')!.async('string')
+    const styles = await zip.file('word/styles.xml')!.async('string')
+    expect(doc).toMatch(/<w:pStyle w:val="TableTitle"\/>.*?Table 1\. Cognitive Scores/s)
+    const style = styles.match(/<w:style [^>]*w:styleId="TableTitle"[^>]*>.*?<\/w:style>/s)?.[0] ?? ''
+    expect(style).toContain('<w:name w:val="Table Title"/>')
+    expect(style).toContain('<w:basedOn w:val="Normal"/>')
+    expect(style).toMatch(/<w:b\/>|<w:b w:val="true"\/>/)
+    expect(style).toMatch(/<w:spacing w:after="40"\/>/)
+    expect(style).toContain('<w:outlineLvl w:val="0"/>')
+  })
+
+  it('puts notes under tables in a 10 pt, single-spaced, unindented "Table Note" style', async () => {
+    const db = demoDb()
+    const blob = await buildWordDocument(db, [resolveTable(db, 1, db.persons[0])!])
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer())
+    const doc = await zip.file('word/document.xml')!.async('string')
+    const styles = await zip.file('word/styles.xml')!.async('string')
+    expect(doc).toMatch(/<w:pStyle w:val="TableNote"\/>.*?Interpret with caution/s)
+    const style = styles.match(/<w:style [^>]*w:styleId="TableNote"[^>]*>.*?<\/w:style>/s)?.[0] ?? ''
+    expect(style).toContain('<w:name w:val="Table Note"/>')
+    expect(style).toContain('<w:basedOn w:val="Normal"/>')
+    expect(style).toContain('<w:sz w:val="20"/>')
+    expect(style).toMatch(/<w:spacing w:line="240" w:lineRule="auto"\/>/)
+    expect(style).toMatch(/<w:ind w:left="0" w:right="0" w:firstLine="0"\/>/)
+  })
+
+  it('uses A4 with a 3.27 inch first column when chosen', async () => {
+    const xml = await docXml('a4')
+    expect(xml).toMatch(/<w:pgSz w:w="11906" w:h="16838"/)
+    expect(gridCols(xml)).toEqual([4709, 864, 1296, 2160])
+  })
 })
 
 describe('importLegacyXml', () => {
